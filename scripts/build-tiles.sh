@@ -69,7 +69,11 @@ tile-join --force -q --no-tile-size-limit -n "codh city boundaries" \
 pmtiles show "${name}.pmtiles" >/dev/null
 echo "==> 生成: ${WORK_DIR}/${name}.pmtiles ($(du -h "${name}.pmtiles" | cut -f1))"
 
-sha256="$(shasum -a 256 "${name}.pmtiles" | cut -d' ' -f1)"
+if command -v sha256sum >/dev/null; then
+  sha256="$(sha256sum "${name}.pmtiles" | cut -d' ' -f1)"
+else
+  sha256="$(shasum -a 256 "${name}.pmtiles" | cut -d' ' -f1)"
+fi
 if grep -q ",${sha256}," "$LIST"; then
   echo "==> 同じ中身のファイルが既に ${LIST#"$REPO"/} にあります" >&2
   exit 0
