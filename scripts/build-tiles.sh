@@ -1,44 +1,38 @@
 #!/usr/bin/env bash
 #
 # 基準日ごとの市区町村の境界 (city.boundary) を、地図で使うベクタタイル (PMTiles) にして
-# R2 (queria-assets) の codh/ に置く。
+# このデータセットのアセットに入れる。
 #
 # Queria の公開 DuckLake から決めた基準日の境界を書き出し、tippecanoe で 1 つの PMTiles にする。
 # レイヤーは基準日ごとに city_YYYYMMDD、属性は id (geoshape_city_id)・code (その時点の
 # 市区町村コード、無ければ省く)・name (郡または市と市区町村名)。地物は落とさない。
 # 元のデータセットは更新されないので、定期実行はしない。基準日を変えたときだけ作り直す。
 #
-# 使い方:
-#   scripts/build-tiles.sh             # 作ってアップロード
-#   scripts/build-tiles.sh --dry-run   # 作るまで (アップロードしない)
+# できたファイルは data/assets/<sha256>.pmtiles に置き、pipelines/boundary_tiles.csv に 1 行追加する。
+# そのあと scripts/build.sh を流すと、fdl push がファイルをアップロードし、city.boundary_tiles の
+# 行が指すアセットとして https://data.queria.io/datasets/queria/codh/assets/<sha256> から配られる。
 #
-# 必要なもの: uv、tippecanoe、tile-join、pmtiles CLI、aws CLI (アップロードするとき)
-# 必要な環境変数 (アップロードするとき): R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY
+# 使い方:
+#   scripts/build-tiles.sh                       # 作って data/assets と boundary_tiles.csv に入れる
+#   FDL_TOKEN=... scripts/build.sh               # 新しいバージョンにして push する
+#
+# 必要なもの: uv、tippecanoe、tile-join、pmtiles CLI
 set -euo pipefail
 
 # 地図に出す基準日。国土地理院の年代別空中写真 (1945〜1990 年) の年代に合わせ、
 # 国土数値情報由来で全国を覆う時点を選んでいる
 DATES="1950-10-01 1965-10-01 1975-10-01 1980-10-01 1985-10-01"
-BUCKET="queria-assets"
 DATA="https://data.queria.io/datasets/queria"
 WORK_DIR="${TMPDIR:-/tmp}/codh-tiles"
-
-dry_run=false
-case "${1:-}" in
-  --dry-run) dry_run=true ;;
-  "") ;;
-  *) echo "unknown option: $1" >&2; exit 2 ;;
-esac
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+LIST="${REPO}/pipelines/boundary_tiles.csv"
+# ズームは queria-web の今の市区町村の境界タイル (city: 4〜12) と同じ
+MIN_ZOOM=4
+MAX_ZOOM=12
 
 for cmd in uv tippecanoe tile-join pmtiles; do
   command -v "$cmd" >/dev/null || { echo "${cmd} が要ります" >&2; exit 1; }
 done
-if [ "$dry_run" = false ]; then
-  command -v aws >/dev/null || { echo "aws CLI が要ります" >&2; exit 1; }
-  : "${R2_ACCOUNT_ID:?R2_ACCOUNT_ID が未設定}"
-  : "${R2_ACCESS_KEY_ID:?R2_ACCESS_KEY_ID が未設定}"
-  : "${R2_SECRET_ACCESS_KEY:?R2_SECRET_ACCESS_KEY が未設定}"
-fi
 
 name="city-boundaries-$(date -u +%Y%m%d)"
 mkdir -p "$WORK_DIR"
@@ -62,9 +56,8 @@ for d in dates:
 PY
 
 echo "==> タイルにする"
-# ズームは queria-web の今の市区町村の境界タイル (city: 4〜12) と同じ
 common=(--force --no-feature-limit --no-tile-size-limit --detect-shared-borders
-  --no-tiny-polygon-reduction -P -q -Z4 -z12)
+  --no-tiny-polygon-reduction -P -q "-Z${MIN_ZOOM}" "-z${MAX_ZOOM}")
 parts=()
 for d in $DATES; do
   layer="city_${d//-/}"
@@ -76,24 +69,18 @@ tile-join --force -q --no-tile-size-limit -n "codh city boundaries" \
 pmtiles show "${name}.pmtiles" >/dev/null
 echo "==> 生成: ${WORK_DIR}/${name}.pmtiles ($(du -h "${name}.pmtiles" | cut -f1))"
 
-if [ "$dry_run" = true ]; then
-  echo "==> --dry-run なのでアップロードはしません"
+if command -v sha256sum >/dev/null; then
+  sha256="$(sha256sum "${name}.pmtiles" | cut -d' ' -f1)"
+else
+  sha256="$(shasum -a 256 "${name}.pmtiles" | cut -d' ' -f1)"
+fi
+if grep -q ",${sha256}," "$LIST"; then
+  echo "==> 同じ中身のファイルが既に ${LIST#"$REPO"/} にあります" >&2
   exit 0
 fi
-
-echo "==> R2 に置く"
-export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
-export AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
-export AWS_DEFAULT_REGION="auto"
-endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-key="codh/${name}.pmtiles"
-# 配信中のファイルは差し替えない。作り直したら日付の違う名前で置き、読む側を向け替える
-if aws s3api head-object --bucket "$BUCKET" --key "$key" --endpoint-url "$endpoint" >/dev/null 2>&1; then
-  echo "==> ${key} は既にあります。日を改めて流してください" >&2
-  exit 1
-fi
-# PMTiles に Content-Encoding は付けない (中のタイルが gzip 済みで、Range の位置がずれる)
-aws s3 cp "${name}.pmtiles" "s3://${BUCKET}/${key}" --endpoint-url "$endpoint" \
-  --content-type application/octet-stream \
-  --cache-control "public, max-age=31536000, immutable"
-echo "==> https://assets.queria.io/codh/${name}.pmtiles"
+mkdir -p "${REPO}/data/assets"
+cp "${name}.pmtiles" "${REPO}/data/assets/${sha256}.pmtiles"
+bytes="$(wc -c <"${name}.pmtiles" | tr -d ' ')"
+echo "${name}.pmtiles,${DATES},${MIN_ZOOM},${MAX_ZOOM},${sha256},${bytes},$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >>"$LIST"
+echo "==> data/assets/${sha256}.pmtiles に置き、${LIST#"$REPO"/} に追加しました"
+echo "==> scripts/build.sh で push すると https://data.queria.io/datasets/queria/codh/assets/${sha256} から配られます"

@@ -24,6 +24,7 @@ ROIS-DS 人文学オープンデータ共同利用センター（CODH）の「�
 | `city.boundary` | 1 行が 1 基準日の 1 市区町村の境界。1889〜2023 年の 111 時点で 54 万行 |
 | `city.current_overlap` | 1 行が ID と現在の市区町村の 1 組。最後の基準日の境界と現在の境界の重なりの面積と割合 |
 | `city.succession` | 1 行が消えた市区町村と、その区域を受け継いだ市区町村の 1 組。合併・編入・改称・分割をたどれます |
+| `city.boundary_tiles` | 1 行が地図で使う境界のベクタタイル（PMTiles）の 1 ファイル。ファイルはアセットとして保存しています |
 
 ## 使い方
 
@@ -86,13 +87,20 @@ ORDER BY c.step;
 
 ## 地図のタイル
 
-`scripts/build-tiles.sh` は、5 つの基準日（1950・1965・1975・1980・1985 年の 10 月 1 日）の境界を 1 つの PMTiles にして、`https://assets.queria.io/codh/city-boundaries-<作成日>.pmtiles` に置きます。
+`city.boundary_tiles` は、5 つの基準日（1950・1965・1975・1980・1985 年の 10 月 1 日）の境界を 1 つの PMTiles にしたファイルの一覧です。ファイルはこのデータセットのアセットとして保存していて、`https://data.queria.io/datasets/queria/codh/assets/<sha256>` から取得できます。
+
+```sql
+SELECT name, reference_dates, 'https://data.queria.io/datasets/queria/codh/assets/' || sha256 AS url
+FROM codh.city.boundary_tiles;
+```
 
 - レイヤーは基準日ごとに `city_19501001` のように分かれ、ズームは 4〜12 です
 - 地物の属性は `id`（geoshape_city_id）・`code`（その時点の市区町村コード。無い市町村は省きます）・`name`（郡または市と市区町村名）です
-- 元のデータセットは更新されないため、基準日を変えたときだけ作り直します。作り直したファイルは日付の違う名前で置き、配信中のファイルは差し替えません
+- 元のデータセットは更新されないため、基準日を変えたときだけ作り直します。作り直したファイルは新しい行になり、前のファイルも同じ URL で取得できます
+
+作り直すときは、`scripts/build-tiles.sh` でファイルを作って `data/assets/` と `pipelines/boundary_tiles.csv` に入れ、`scripts/build.sh` で push します。push のあと、`pipelines/boundary_tiles.csv` の変更を PR にしてマージします。
 
 ```bash
-scripts/build-tiles.sh --dry-run   # 作るまで（tippecanoe・tile-join・pmtiles CLI が要ります）
-scripts/build-tiles.sh             # R2 に置く（R2_ACCOUNT_ID・R2_ACCESS_KEY_ID・R2_SECRET_ACCESS_KEY が要ります）
+scripts/build-tiles.sh                 # 作る（tippecanoe・tile-join・pmtiles CLI が要ります）
+FDL_TOKEN=<トークン> scripts/build.sh   # 新しいバージョンにして push する
 ```
