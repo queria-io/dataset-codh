@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 過去の市区町村と現在の市区町村の重なり
-description: |-
-  過去の市区町村が、現在のどの市区町村にどれだけ入っているかです。1 行が 1 つの Geoshape 市区町村 ID と現在の市区町村の 1 組です。
+title:
+  ja: 過去の市区町村と現在の市区町村の重なり
+  en: Overlaps between past and current municipalities
+description:
+  ja: |-
+    過去の市区町村の区域が、現在のどの市区町村とどれだけ重なっているかを収録しています。1 行が、1 つの Geoshape 市区町村 ID と現在の市区町村の 1 組です。
 
-  - 境界沿いに数 % 以下の小さな重なりが出ます。合併先を 1 つに決めるときは past_share の大きい行を使います
-  - 境界のない ID は行がありません。municipalities の current_city_code を使います
+    - 境界沿いに、数 % 以下の小さな重なりが出ます。合併先を 1 つに決めるときは、past_share が大きい行を使います
+    - 境界の無い ID は、この表に行がありません。その場合は municipalities の current_city_code を使います
+  en: |-
+    How much of each past municipality's area overlaps with each current municipality. Each row is one pair of a Geoshape city ID and a current municipality.
+
+    - Small overlaps of a few percent or less appear along boundaries. To pick a single successor for a merged municipality, use the row with the largest past_share.
+    - IDs without a boundary have no row in this table. For those, use current_city_code in municipalities.
 primary_key: [geoshape_city_id, current_city_code]
 columns:
   - name: geoshape_city_id
@@ -14,7 +22,7 @@ columns:
     description: その ID の最後の基準日
   - name: boundary_source
     title: 重ねた境界の出典
-    description: n03 / hensen
+    description: n03 か hensen
     dimension: categorical
   - name: current_city_code
     title: 現在の市区町村コード（5 桁）
