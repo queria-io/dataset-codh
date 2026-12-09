@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# 基準日ごとの市区町村の境界 (city.boundary) を、地図で使うベクタタイル (PMTiles) にして
+# 基準日ごとの市区町村の境界 (city.boundaries) を、地図で使うベクタタイル (PMTiles) にして
 # このデータセットのアセットに入れる。
 #
 # Queria の公開 DuckLake から決めた基準日の境界を書き出し、tippecanoe で 1 つの PMTiles にする。
@@ -49,9 +49,9 @@ for d in dates:
     c.sql(f"""COPY (
       SELECT geoshape_city_id AS id, city_code AS code,
         concat_ws(' ', county_or_city, name) AS name, geometry
-      FROM codh.city.boundary WHERE reference_date = DATE '{d}' ORDER BY id
+      FROM codh.city.boundaries WHERE reference_date = DATE '{d}' ORDER BY id
     ) TO 'city_{d.replace("-", "")}.geojsonl' (FORMAT GDAL, DRIVER 'GeoJSONSeq')""")
-    n = c.sql(f"SELECT count(*) FROM codh.city.boundary WHERE reference_date = DATE '{d}'").fetchone()[0]
+    n = c.sql(f"SELECT count(*) FROM codh.city.boundaries WHERE reference_date = DATE '{d}'").fetchone()[0]
     print(f"{d}: {n}")
 PY
 
