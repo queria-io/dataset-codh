@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村（歴史的行政区域）
-description: |-
-  1889 年以降に存在した市区町村です。1 行が 1 つの Geoshape 市区町村 ID で、名前・有効期間・代表点と、代表点が入る現在の市区町村を持ちます。
+title:
+  ja: 市区町村（歴史的行政区域）
+  en: Municipalities (historical administrative divisions)
+description:
+  ja: |-
+    1889 年以降に存在した市区町村の一覧です。1 行が 1 つの Geoshape 市区町村 ID で、名前、有効期間、代表点、代表点が入る現在の市区町村を収録しています。
 
-  - 改称や市制施行で名前が変わると別の ID になります
-  - 同じ名前の村が別の県や郡に何度も出てきます。名前で検索するときは都道府県と郡も指定します
-  - valid_to の日に消えた市町村です。現存するものは NULL です
+    - 改称や市制施行で名前が変わると、別の ID になります
+    - 同じ名前の村が、別の県や郡に何度も出てきます。名前で検索するときは、都道府県と郡も指定します
+    - valid_to は、その市区町村が消えた日です。現存する市区町村は NULL です
+  en: |-
+    List of municipalities that have existed since 1889. Each row is one Geoshape city ID, with its name, validity period, representative point, and the current municipality that contains the point.
+
+    - A municipality that changes its name or becomes a city gets a different ID.
+    - Villages with the same name appear many times in different prefectures and counties. When searching by name, also specify the prefecture and county.
+    - valid_to is the date the municipality ceased to exist. It is NULL for municipalities that still exist.
 primary_key: [geoshape_city_id]
 sources:
   - id: geoshape-city-geolod
@@ -31,7 +40,7 @@ columns:
     entity: prefecture
   - name: county_or_city
     title: 郡・政令指定都市
-    description: 町村は郡名、政令指定都市の区は市名。ほかの市は NULL
+    description: 町村は郡名、政令指定都市の区は市名です。ほかの市は NULL
   - name: name
     title: 市区町村名
     description: 接尾辞を除いた名前（員弁）
@@ -41,7 +50,7 @@ columns:
     dimension: categorical
   - name: full_name
     title: 市区町村名（接尾辞つき）
-    description: 員弁町
+    description: 接尾辞を付けた名前（員弁町）
   - name: address
     title: 住所
     description: 都道府県から書いた名前（三重県員弁郡員弁町）
@@ -65,7 +74,7 @@ columns:
     title: 現存
   - name: current_city_code
     title: 現在の市区町村コード（5 桁）
-    description: 代表点が入る現在の市区町村（政令指定都市は区）
+    description: 代表点が入る現在の市区町村。政令指定都市は区のコードです
     entity: city
   - name: current_local_government_code
     title: 現在の全国地方公共団体コード

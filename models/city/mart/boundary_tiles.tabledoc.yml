@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 境界のタイル
-description: |-
-  boundaries の基準日ごとの境界を、地図で使うベクタタイル（PMTiles）にしたファイルの一覧です。1 行が 1 つのファイルで、ファイルはこのデータセットのアセットとして保存しています。
+title:
+  ja: 境界のタイル
+  en: Boundary tiles
+description:
+  ja: |-
+    boundaries の基準日ごとの境界を、地図で使うベクタタイル（PMTiles）にしたファイルの一覧です。1 行が 1 つのファイルで、ファイルはこのデータセットのアセットとして保存しています。
 
-  - ファイルは `https://data.queria.io/datasets/queria/codh/assets/<sha256>` から取得できます。MapLibre GL JS などで `pmtiles://` を付けて読めます
-  - レイヤーは基準日ごとに `city_19501001` のように分かれます。地物の属性は `id`（geoshape_city_id）・`code`（その時点の市区町村コード。無い市町村は省きます）・`name`（郡または市と市区町村名）です
-  - 基準日を変えて作り直したファイルは新しい行になります。前のファイルも同じ URL で取得できます
+    - ファイルは `https://data.queria.io/datasets/queria/codh/assets/<sha256>` から取得できます。MapLibre GL JS などで読むときは、URL の前に `pmtiles://` を付けます
+    - レイヤーは `city_19501001` のように、基準日ごとに分かれます。地物の属性は `id`（geoshape_city_id）・`code`（その時点の市区町村コード。コードの無い市町村は属性を省きます）・`name`（郡または市と、市区町村名）です
+    - 基準日を変えて作り直したファイルは、新しい行になります。前のファイルも同じ URL で取得できます
+  en: |-
+    List of vector tile files (PMTiles) built from the boundaries table for use in maps. Each row is one file, and the files are stored as assets of this dataset.
+
+    - Files can be downloaded from `https://data.queria.io/datasets/queria/codh/assets/<sha256>`. To load one in MapLibre GL JS or similar, prefix the URL with `pmtiles://`.
+    - Layers are split by reference date, such as `city_19501001`. Feature properties are `id` (geoshape_city_id), `code` (the municipality code at that time; omitted for municipalities without a code), and `name` (the county or city, followed by the municipality name).
+    - A file rebuilt with different reference dates becomes a new row. The earlier file can still be downloaded from the same URL.
 primary_key: [sha256]
 sources:
   - id: time
