@@ -10,7 +10,7 @@ ROIS-DS 人文学オープンデータ共同利用センター（CODH）の「�
 | --- | --- |
 | [歴史的行政区域データセットβ版地名辞書](https://geonlp.ex.nii.ac.jp/dictionary/geoshape-city/)（`geoshape-city-geolod.csv`、2023 年 10 月 18 日版） | `city.municipalities` |
 | 基準日ごとの全国の市区町村境界（`topojson/<基準日>/jp_city.h.topojson`、111 時点） | `city.boundaries` |
-| 上の境界と Queria の `nlftp.boundary.municipality`（国土数値情報 行政区域データ） | `city.current_overlaps` |
+| 上の境界と Queria の `nlftp.boundary.municipalities`（国土数値情報 行政区域データ） | `city.current_overlaps` |
 | 上の市区町村 ID の一覧と境界 | `city.successions` |
 
 - データセットは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で提供されています。使うときは「『歴史的行政区域データセットβ版』（CODH作成） doi:10.20676/00000447」と出典を書き、Queria が加工したものであることを明記してください
@@ -64,7 +64,7 @@ ORDER BY c.step;
 ## 代表点と現在の市区町村
 
 - 代表点は CODH が選んだ点です。市区町村役場（国土数値情報 P34）、なければ旧役場の支所などの公的施設（P05）、郵便局（P30）、警察署（P18）、消防署（P17）、国の機関（P28）の順に選び、どれもなければ境界の重心を使っています（`point_source`）
-- `current_city_code` は代表点が入る現在の市区町村です（`nlftp.boundary.municipality`、国土数値情報 N03 の最新版。政令指定都市は区）。海岸の埋立地などで代表点が現在の境界の外に出ると NULL になります
+- `current_city_code` は代表点が入る現在の市区町村です（`nlftp.boundary.municipalities`、国土数値情報 N03 の最新版。政令指定都市は区）。海岸の埋立地などで代表点が現在の境界の外に出ると NULL になります
 - `current_overlaps` は、ID ごとに最後の基準日の境界を現在の市区町村の境界と重ねたものです。`past_share` は過去の市区町村の面積のうち現在の市区町村に入る割合で、CODH のページの「過去の行政区域と重なる現在の市区町村一覧」と同じ計算です
 - 元の資料が違う境界を重ねるため、境界沿いに数 % 以下の小さな重なりが出ます。現存する市区町村も入ります（自分自身とほぼ 100% で重なります）
 - 境界のない ID（行政界変遷データベースの範囲外で 1920 年より前に消えた市町村など）は `current_overlaps` に行がありません

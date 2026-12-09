@@ -5,6 +5,6 @@
 select count(*) as mismatches
 from {{ ref('municipalities') }}
 where is_current
-  and city_code in (select lg_code from nlftp.boundary.municipality)
+  and city_code in (select city_code from nlftp.boundary.municipalities)
   and current_city_code is distinct from city_code
 having count(*) > 10

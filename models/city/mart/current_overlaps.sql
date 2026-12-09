@@ -1,5 +1,5 @@
 {# 過去の市区町村と現在の市区町村の重なり。1 行が 1 つの Geoshape 市区町村 ID と現在の市区町村の 1 組。
-   ID ごとに最後の基準日の境界を、nlftp.boundary.municipality（国土数値情報 N03 の最新版）と重ねる。
+   ID ごとに最後の基準日の境界を、nlftp.boundary.municipalities（国土数値情報 N03 の最新版）と重ねる。
    面積は度の面積を境界の重心の緯度で平方キロメートルに直す。 #}
 
 with last_date as (
