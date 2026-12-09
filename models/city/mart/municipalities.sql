@@ -6,7 +6,7 @@ with points as (
 ),
 
 current_city as (
-    select p.geoshape_city_id, b.lg_code as current_city_code
+    select p.geoshape_city_id, b.city_code as current_city_code
     from points as p
     join {{ ref('stg_nlftp_municipality') }} as b on st_intersects(b.geometry, p.geometry)
 )
@@ -14,7 +14,7 @@ current_city as (
 select
     p.geoshape_city_id,
     p.city_code,
-    {{ local_government_code('p.city_code') }} as lg_code,
+    {{ local_government_code('p.city_code') }} as local_government_code,
     p.prefecture_code,
     p.prefecture,
     p.county_or_city,
@@ -29,12 +29,12 @@ select
     p.valid_to_precision,
     p.is_current,
     c.current_city_code,
-    {{ local_government_code('c.current_city_code') }} as current_lg_code,
+    {{ local_government_code('c.current_city_code') }} as current_local_government_code,
     p.point_source,
     p.point_name,
     p.point_address,
-    p.lng,
-    p.lat,
+    p.longitude,
+    p.latitude,
     p.geometry,
     p.geolod_id,
     f.sha256 as source_sha256

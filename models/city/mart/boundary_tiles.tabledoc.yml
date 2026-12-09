@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 境界のタイル
 description: |-
-  boundary の基準日ごとの境界を、地図で使うベクタタイル（PMTiles）にしたファイルの一覧です。1 行が 1 つのファイルで、ファイルはこのデータセットのアセットとして保存しています。
+  boundaries の基準日ごとの境界を、地図で使うベクタタイル（PMTiles）にしたファイルの一覧です。1 行が 1 つのファイルで、ファイルはこのデータセットのアセットとして保存しています。
 
   - ファイルは `https://data.queria.io/datasets/queria/codh/assets/<sha256>` から取得できます。MapLibre GL JS などで `pmtiles://` を付けて読めます
   - レイヤーは基準日ごとに `city_19501001` のように分かれます。地物の属性は `id`（geoshape_city_id）・`code`（その時点の市区町村コード。無い市町村は省きます）・`name`（郡または市と市区町村名）です
@@ -20,7 +20,7 @@ columns:
     description: 作ったときのファイル名（city-boundaries-<作成日>.pmtiles）
   - name: reference_dates
     title: 基準日
-    description: タイルに入れた境界の基準日。boundary の reference_date に当たります
+    description: タイルに入れた境界の基準日。boundaries の reference_date に当たります
   - name: min_zoom
     title: 最小ズーム
   - name: max_zoom

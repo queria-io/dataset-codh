@@ -20,8 +20,8 @@ with parsed as (
         cast(rpad(nullif(valid_to, ''), 10, substr('-01-01', length(valid_to) - 3)) as date) as valid_to,
         case length(valid_to) when 10 then 'day' when 7 then 'month' when 4 then 'year' end as valid_to_precision,
         nullif(valid_to, '') is null as is_current,
-        cast(longitude as double) as lng,
-        cast(latitude as double) as lat,
+        cast(longitude as double) as longitude,
+        cast(latitude as double) as latitude,
         string_split(description, '/') as point_parts,
         geolod_id,
         filename as source_path
@@ -41,5 +41,5 @@ select
     end as point_source,
     case when point_parts[2] <> 'ポリゴンの重心' then point_parts[2] end as point_name,
     case when point_parts[2] <> 'ポリゴンの重心' and point_parts[3] not like '(%' then point_parts[3] end as point_address,
-    st_point(lng, lat) as geometry
+    st_point(longitude, latitude) as geometry
 from parsed

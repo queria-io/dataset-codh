@@ -8,10 +8,10 @@ ROIS-DS 人文学オープンデータ共同利用センター（CODH）の「�
 
 | 原典 | テーブル |
 | --- | --- |
-| [歴史的行政区域データセットβ版地名辞書](https://geonlp.ex.nii.ac.jp/dictionary/geoshape-city/)（`geoshape-city-geolod.csv`、2023 年 10 月 18 日版） | `city.municipality` |
-| 基準日ごとの全国の市区町村境界（`topojson/<基準日>/jp_city.h.topojson`、111 時点） | `city.boundary` |
-| 上の境界と Queria の `nlftp.boundary.municipality`（国土数値情報 行政区域データ） | `city.current_overlap` |
-| 上の市区町村 ID の一覧と境界 | `city.succession` |
+| [歴史的行政区域データセットβ版地名辞書](https://geonlp.ex.nii.ac.jp/dictionary/geoshape-city/)（`geoshape-city-geolod.csv`、2023 年 10 月 18 日版） | `city.municipalities` |
+| 基準日ごとの全国の市区町村境界（`topojson/<基準日>/jp_city.h.topojson`、111 時点） | `city.boundaries` |
+| 上の境界と Queria の `nlftp.boundary.municipality`（国土数値情報 行政区域データ） | `city.current_overlaps` |
+| 上の市区町村 ID の一覧と境界 | `city.successions` |
 
 - データセットは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で提供されています。使うときは「『歴史的行政区域データセットβ版』（CODH作成） doi:10.20676/00000447」と出典を書き、Queria が加工したものであることを明記してください
 - 境界のうち国土数値情報「行政区域データ」から作られた部分は、[国土数値情報の利用規約](https://nlftp.mlit.go.jp/ksj/other/agreement.html)に従います
@@ -20,10 +20,10 @@ ROIS-DS 人文学オープンデータ共同利用センター（CODH）の「�
 
 | テーブル | 内容 |
 | --- | --- |
-| `city.municipality` | 1 行が 1 つの Geoshape 市区町村 ID。1889 年以降の市区町村の名前・有効期間・代表点と、代表点が入る現在の市区町村 |
-| `city.boundary` | 1 行が 1 基準日の 1 市区町村の境界。1889〜2023 年の 111 時点で 54 万行 |
-| `city.current_overlap` | 1 行が ID と現在の市区町村の 1 組。最後の基準日の境界と現在の境界の重なりの面積と割合 |
-| `city.succession` | 1 行が消えた市区町村と、その区域を受け継いだ市区町村の 1 組。合併・編入・改称・分割をたどれます |
+| `city.municipalities` | 1 行が 1 つの Geoshape 市区町村 ID。1889 年以降の市区町村の名前・有効期間・代表点と、代表点が入る現在の市区町村 |
+| `city.boundaries` | 1 行が 1 基準日の 1 市区町村の境界。1889〜2023 年の 111 時点で 54 万行 |
+| `city.current_overlaps` | 1 行が ID と現在の市区町村の 1 組。最後の基準日の境界と現在の境界の重なりの面積と割合 |
+| `city.successions` | 1 行が消えた市区町村と、その区域を受け継いだ市区町村の 1 組。合併・編入・改称・分割をたどれます |
 | `city.boundary_tiles` | 1 行が地図で使う境界のベクタタイル（PMTiles）の 1 ファイル。ファイルはアセットとして保存しています |
 
 ## 使い方
@@ -32,8 +32,8 @@ ROIS-DS 人文学オープンデータ共同利用センター（CODH）の「�
 
 ```sql
 SELECT m.address, m.valid_from, m.valid_to, o.current_city_code, round(o.past_share, 3) AS past_share
-FROM codh.city.municipality AS m
-JOIN codh.city.current_overlap AS o USING (geoshape_city_id)
+FROM codh.city.municipalities AS m
+JOIN codh.city.current_overlaps AS o USING (geoshape_city_id)
 WHERE m.prefecture = '三重県' AND m.county_or_city = '員弁郡' AND NOT m.is_current
   AND o.past_share >= 0.5
 ORDER BY m.valid_to;
@@ -43,17 +43,17 @@ ORDER BY m.valid_to;
 
 ```sql
 WITH RECURSIVE chain AS (
-  SELECT geoshape_city_id, 0 AS step FROM codh.city.municipality WHERE address = '東京都北多摩郡田無町'
+  SELECT geoshape_city_id, 0 AS step FROM codh.city.municipalities WHERE address = '東京都北多摩郡田無町'
   UNION ALL
   SELECT s.successor_geoshape_city_id, c.step + 1
-  FROM chain AS c JOIN codh.city.succession AS s USING (geoshape_city_id)
+  FROM chain AS c JOIN codh.city.successions AS s USING (geoshape_city_id)
 )
 SELECT c.step, m.address, m.valid_from, m.valid_to
-FROM chain AS c JOIN codh.city.municipality AS m USING (geoshape_city_id)
+FROM chain AS c JOIN codh.city.municipalities AS m USING (geoshape_city_id)
 ORDER BY c.step;
 ```
 
-現在の市区町村への読み替えは、境界があれば `current_overlap` の `past_share` の大きい行、なければ `municipality` の `current_city_code`（代表点）を使います。
+現在の市区町村への読み替えは、境界があれば `current_overlaps` の `past_share` の大きい行、なければ `municipalities` の `current_city_code`（代表点）を使います。
 
 ## 市区町村 ID と有効期間
 
@@ -65,13 +65,13 @@ ORDER BY c.step;
 
 - 代表点は CODH が選んだ点です。市区町村役場（国土数値情報 P34）、なければ旧役場の支所などの公的施設（P05）、郵便局（P30）、警察署（P18）、消防署（P17）、国の機関（P28）の順に選び、どれもなければ境界の重心を使っています（`point_source`）
 - `current_city_code` は代表点が入る現在の市区町村です（`nlftp.boundary.municipality`、国土数値情報 N03 の最新版。政令指定都市は区）。海岸の埋立地などで代表点が現在の境界の外に出ると NULL になります
-- `current_overlap` は、ID ごとに最後の基準日の境界を現在の市区町村の境界と重ねたものです。`past_share` は過去の市区町村の面積のうち現在の市区町村に入る割合で、CODH のページの「過去の行政区域と重なる現在の市区町村一覧」と同じ計算です
+- `current_overlaps` は、ID ごとに最後の基準日の境界を現在の市区町村の境界と重ねたものです。`past_share` は過去の市区町村の面積のうち現在の市区町村に入る割合で、CODH のページの「過去の行政区域と重なる現在の市区町村一覧」と同じ計算です
 - 元の資料が違う境界を重ねるため、境界沿いに数 % 以下の小さな重なりが出ます。現存する市区町村も入ります（自分自身とほぼ 100% で重なります）
-- 境界のない ID（行政界変遷データベースの範囲外で 1920 年より前に消えた市町村など）は `current_overlap` に行がありません
+- 境界のない ID（行政界変遷データベースの範囲外で 1920 年より前に消えた市町村など）は `current_overlaps` に行がありません
 
 ## 前後の市区町村
 
-- `succession` は、消えた日（`valid_to`）以後の最初の基準日の境界に、消えた市区町村の代表点を含む市区町村を後の市区町村にしています（`method` が `point`）。合併・改称では新しくできた市区町村、編入では続いている市区町村と組になります（`successor_is_new`）。その基準日までに受け継いだ市区町村がさらに合併していたときは、間の市区町村を飛ばして、その基準日の市区町村と組になります
+- `successions` は、消えた日（`valid_to`）以後の最初の基準日の境界に、消えた市区町村の代表点を含む市区町村を後の市区町村にしています（`method` が `point`）。合併・改称では新しくできた市区町村、編入では続いている市区町村と組になります（`successor_is_new`）。その基準日までに受け継いだ市区町村がさらに合併していたときは、間の市区町村を飛ばして、その基準日の市区町村と組になります
 - 分割では、その日に生まれた市区町村の代表点が、消えた市区町村の最後の境界に入るものも後にしています（`split`）
 - 境界がどちらにも無い組は、その日に生まれ、代表点の入る現在の市区町村が同じものを後にしています（`current_city`）
 - 代表点が境界の外に出る市区町村や、消えた日の後に境界の時点が無い市区町村（160 ほど）は、後の市区町村がありません
@@ -83,7 +83,7 @@ ORDER BY c.step;
   - `hensen`: 筑波大学「行政界変遷データベース」。1889〜1968 年の各年 12 月 31 日。1995 年の町丁字界を単位に所属を年ごとに記録したものです。1889〜1919 年は一部の県だけ（370 市町村ほど）で、1920 年からは全国を覆います。行政界変遷データベースにない地域（北海道の一部など）は、同じ時点に国土数値情報の形が数十行入っています
 - 同じ年に 2 つの出典の時点があるとき（1950 年 10 月 1 日と 12 月 31 日など）、作り方が違うため境界は一致しません。1985 年以前の境界は 1995 年以降と元の資料が違い、隣の市区町村と小さく重なったり離れたりすることがあります
 - 境界は CODH が配布する高解像度の TopoJSON（`jp_city.h`）で、座標は約 3m 単位に丸められています。小さな飛地が省かれていることがあります。丸めで壊れた形（自己交差など、全体の約 2.5%）は `ST_MakeValid` で修正しています。同じ基準日に同じ ID の形が複数あるもの（1920 年の舌辛村など）は 1 つに統合しています
-- 政令指定都市は区の単位です。所属未定地（`municipality` にない ID）は収録していません
+- 政令指定都市は区の単位です。所属未定地（`municipalities` にない ID）は収録していません
 
 ## 地図のタイル
 
