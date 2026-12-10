@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: codh
-title: 歴史的行政区域データセット（CODH）
-description: |-
-  1889 年の市制・町村制以降に存在した市区町村の一覧と、基準日ごとの境界です。合併や改称で消えた市町村にも ID があり、現在のどの市区町村に入るかを持ちます。
+title:
+  ja: 歴史的行政区域データセット（CODH）
+  en: Historical Administrative Divisions Dataset (CODH)
+description:
+  ja: |-
+    1889 年の市制・町村制以降に存在した市区町村の一覧と、基準日ごとの境界です。合併や改称で消えた市町村にも ID があり、現在のどの市区町村に入るかを持ちます。
 
-  出典：『歴史的行政区域データセットβ版』（CODH作成） doi:10.20676/00000447。Queria が加工したものです。
+    出典：『歴史的行政区域データセットβ版』（CODH作成） doi:10.20676/00000447。Queria が加工したものです。
+  en: |-
+    A list of the municipalities that have existed since the municipal system of 1889, and their boundaries for each reference date. Municipalities that disappeared through mergers or renaming also have IDs, and each one records which present-day municipality it belongs to.
+
+    Source: "Historical Administrative Divisions Dataset (beta)" (created by CODH) doi:10.20676/00000447. Processed by Queria.
 image: cover.png
 topics:
   - 市区町村

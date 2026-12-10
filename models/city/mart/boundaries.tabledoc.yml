@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村の境界（基準日ごと）
-description: |-
-  基準日ごとの市区町村の境界です。1 行が 1 基準日の 1 市区町村で、1889〜2023 年の 111 時点を収録しています。
+title:
+  ja: 市区町村の境界（基準日ごと）
+  en: Municipal boundaries by reference date
+description:
+  ja: |-
+    基準日ごとの市区町村の境界です。1 行が 1 基準日の 1 市区町村で、1889〜2023 年の 111 時点を収録しています。
 
-  - 出典が国土数値情報（n03）と行政界変遷データベース（hensen）の 2 つあり、source で分かれます
-  - hensen の 1889〜1919 年は一部の県だけです
-  - 1985 年以前の境界は資料が違い、隣と小さく重なったり離れたりします
+    - 境界の出典は国土数値情報（n03）と行政界変遷データベース（hensen）の 2 つで、source 列で区別します
+    - hensen の 1889〜1919 年は、一部の県のデータだけがあります
+    - 1985 年以前の境界は、隣の市区町村の境界と小さく重なったり、離れたりしています
+  en: |-
+    Municipal boundaries for each reference date. Each row is one municipality at one reference date, covering 111 points in time from 1889 to 2023.
+
+    - Boundaries come from two sources, the National Land Numerical Information (n03) and the Administrative Boundary Change Database (hensen). The source column tells them apart.
+    - For hensen, the years 1889 to 1919 cover only some prefectures.
+    - Boundaries before 1985 slightly overlap or leave gaps between neighboring municipalities.
 primary_key: [reference_date, geoshape_city_id]
 sources:
   - id: time
@@ -13,7 +22,7 @@ sources:
 columns:
   - name: reference_date
     title: 基準日
-    description: hensen の時点は年だけが判明していて、12 月 31 日にしています
+    description: hensen の時点は年しか把握できないため、12 月 31 日を入れています
   - name: geoshape_city_id
     title: Geoshape 市区町村 ID
   - name: source

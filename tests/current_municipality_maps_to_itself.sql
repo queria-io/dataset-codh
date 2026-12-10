@@ -3,8 +3,8 @@
 -- それより増えたら代表点か現在の市区町村の付け方が崩れている。
 -- 2023 年 1 月より後に改編された市区町村（浜松市の区など）は nlftp の境界に無いので数えない
 select count(*) as mismatches
-from {{ ref('municipality') }}
+from {{ ref('municipalities') }}
 where is_current
-  and city_code in (select lg_code from nlftp.boundary.municipality)
+  and city_code in (select city_code from nlftp.boundary.municipalities)
   and current_city_code is distinct from city_code
 having count(*) > 10

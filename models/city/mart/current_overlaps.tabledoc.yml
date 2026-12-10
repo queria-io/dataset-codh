@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 過去の市区町村と現在の市区町村の重なり
+  en: Overlaps between past and current municipalities
+description:
+  ja: |-
+    過去の市区町村の区域が、現在のどの市区町村とどれだけ重なっているかを収録しています。1 行が、1 つの Geoshape 市区町村 ID と現在の市区町村の 1 組です。
+
+    - 境界沿いに、数 % 以下の小さな重なりが出ます。合併先を 1 つに決めるときは、past_share が大きい行を使います
+    - 境界の無い ID は、この表に行がありません。その場合は municipalities の current_city_code を使います
+  en: |-
+    How much of each past municipality's area overlaps with each current municipality. Each row is one pair of a Geoshape city ID and a current municipality.
+
+    - Small overlaps of a few percent or less appear along boundaries. To pick a single successor for a merged municipality, use the row with the largest past_share.
+    - IDs without a boundary have no row in this table. For those, use current_city_code in municipalities.
+primary_key: [geoshape_city_id, current_city_code]
+columns:
+  - name: geoshape_city_id
+    title: Geoshape 市区町村 ID
+  - name: boundary_date
+    title: 重ねた境界の基準日
+    description: その ID の最後の基準日
+  - name: boundary_source
+    title: 重ねた境界の出典
+    description: n03 か hensen
+    dimension: categorical
+  - name: current_city_code
+    title: 現在の市区町村コード（5 桁）
+    entity: city
+  - name: current_local_government_code
+    title: 現在の全国地方公共団体コード
+    entity: city
+  - name: overlap_area_km2
+    title: 重なりの面積
+    description: km²。重心の緯度で度の面積から換算
+  - name: past_share
+    title: 過去の市区町村に占める割合
+    description: 0〜1。重なりの面積 / 過去の市区町村の面積
+  - name: current_share
+    title: 現在の市区町村に占める割合
+    description: 0〜1。重なりの面積 / 現在の市区町村の面積
+metrics:
+  - {name: overlap_area_km2, agg: sum, expr: overlap_area_km2}

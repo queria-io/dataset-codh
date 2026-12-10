@@ -7,12 +7,12 @@
 
 -- 境界は 54 万行あるので、基準日の一覧 (111 行) と ID ごとの最後の基準日を先に作り、市区町村ごとに境界を走査しない
 with reference_dates as (
-    select distinct reference_date from {{ ref('boundary') }}
+    select distinct reference_date from {{ ref('boundaries') }}
 ),
 
 last_dates as (
     select geoshape_city_id, max(reference_date) as last_date
-    from {{ ref('boundary') }}
+    from {{ ref('boundaries') }}
     group by geoshape_city_id
 ),
 
@@ -24,7 +24,7 @@ gone as (
         m.current_city_code,
         (select min(d.reference_date) from reference_dates as d where d.reference_date >= m.valid_to) as next_date,
         l.last_date
-    from {{ ref('municipality') }} as m
+    from {{ ref('municipalities') }} as m
     left join last_dates as l using (geoshape_city_id)
     where m.valid_to is not null
 ),
@@ -32,7 +32,7 @@ gone as (
 by_point as (
     select g.geoshape_city_id, b.geoshape_city_id as successor_geoshape_city_id, 'point' as method
     from gone as g
-    join {{ ref('boundary') }} as b
+    join {{ ref('boundaries') }} as b
         on b.reference_date = g.next_date and b.geoshape_city_id <> g.geoshape_city_id
         and st_intersects(b.geometry, g.point)
 ),
@@ -40,8 +40,8 @@ by_point as (
 by_split as (
     select g.geoshape_city_id, n.geoshape_city_id, 'split'
     from gone as g
-    join {{ ref('boundary') }} as b on b.geoshape_city_id = g.geoshape_city_id and b.reference_date = g.last_date
-    join {{ ref('municipality') }} as n
+    join {{ ref('boundaries') }} as b on b.geoshape_city_id = g.geoshape_city_id and b.reference_date = g.last_date
+    join {{ ref('municipalities') }} as n
         on n.valid_from = g.valid_to and n.geoshape_city_id <> g.geoshape_city_id
         and st_intersects(b.geometry, n.geometry)
 ),
@@ -49,11 +49,11 @@ by_split as (
 by_city as (
     select g.geoshape_city_id, n.geoshape_city_id, 'current_city'
     from gone as g
-    join {{ ref('municipality') }} as n
+    join {{ ref('municipalities') }} as n
         on n.valid_from = g.valid_to and n.current_city_code = g.current_city_code
         and n.geoshape_city_id <> g.geoshape_city_id
     where g.last_date is null
-        and not exists (select 1 from {{ ref('boundary') }} as b where b.geoshape_city_id = n.geoshape_city_id)
+        and not exists (select 1 from {{ ref('boundaries') }} as b where b.geoshape_city_id = n.geoshape_city_id)
 ),
 
 pairs as (
@@ -72,6 +72,6 @@ select
     arg_min(p.method, case p.method when 'point' then 1 when 'split' then 2 else 3 end) as method
 from pairs as p
 join gone as g using (geoshape_city_id)
-join {{ ref('municipality') }} as n on n.geoshape_city_id = p.successor_geoshape_city_id
+join {{ ref('municipalities') }} as n on n.geoshape_city_id = p.successor_geoshape_city_id
 group by all
 order by change_date, geoshape_city_id, successor_geoshape_city_id
