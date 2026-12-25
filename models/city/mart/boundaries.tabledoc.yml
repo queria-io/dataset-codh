@@ -46,7 +46,6 @@ columns:
     description:
       ja: その時点の原典の値
       en: Value in the original source at that time
-    entity: prefecture
   - name: subprefecture
     title:
       ja: 支庁・振興局

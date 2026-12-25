@@ -55,7 +55,6 @@ columns:
     title:
       ja: 都道府県
       en: Prefecture
-    entity: prefecture
   - name: county_or_city
     title:
       ja: 郡・政令指定都市
