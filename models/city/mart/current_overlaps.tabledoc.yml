@@ -16,28 +16,54 @@ description:
 primary_key: [geoshape_city_id, current_city_code]
 columns:
   - name: geoshape_city_id
-    title: Geoshape 市区町村 ID
+    title:
+      ja: Geoshape 市区町村 ID
+      en: Geoshape municipality ID
   - name: boundary_date
-    title: 重ねた境界の基準日
-    description: その ID の最後の基準日
+    title:
+      ja: 重ねた境界の基準日
+      en: Reference date of the overlaid boundary
+    description:
+      ja: その ID の最後の基準日
+      en: Last reference date of the ID
   - name: boundary_source
-    title: 重ねた境界の出典
-    description: n03 か hensen
+    title:
+      ja: 重ねた境界の出典
+      en: Source of the overlaid boundary
+    description:
+      ja: n03 か hensen
+      en: n03 or hensen
     dimension: categorical
   - name: current_city_code
-    title: 現在の市区町村コード（5 桁）
+    title:
+      ja: 現在の市区町村コード（5 桁）
+      en: Current municipality code (5 digits)
     entity: city
   - name: current_local_government_code
-    title: 現在の全国地方公共団体コード
+    title:
+      ja: 現在の全国地方公共団体コード
+      en: Current local government code
     entity: city
   - name: overlap_area_km2
-    title: 重なりの面積
-    description: km²。重心の緯度で度の面積から換算
+    title:
+      ja: 重なりの面積
+      en: Overlap area
+    description:
+      ja: km²。重心の緯度で度の面積から換算
+      en: km². Converted from area in degrees at the latitude of the centroid
   - name: past_share
-    title: 過去の市区町村に占める割合
-    description: 0〜1。重なりの面積 / 過去の市区町村の面積
+    title:
+      ja: 過去の市区町村に占める割合
+      en: Share of the former municipality
+    description:
+      ja: 0〜1。重なりの面積 / 過去の市区町村の面積
+      en: 0-1. Overlap area / area of the past municipality
   - name: current_share
-    title: 現在の市区町村に占める割合
-    description: 0〜1。重なりの面積 / 現在の市区町村の面積
+    title:
+      ja: 現在の市区町村に占める割合
+      en: Share of the current municipality
+    description:
+      ja: 0〜1。重なりの面積 / 現在の市区町村の面積
+      en: 0-1. Overlap area / area of the current municipality
 metrics:
   - {name: overlap_area_km2, agg: sum, expr: overlap_area_km2}

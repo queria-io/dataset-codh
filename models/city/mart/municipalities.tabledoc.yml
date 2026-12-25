@@ -21,84 +21,174 @@ sources:
     url: https://geonlp.ex.nii.ac.jp/dictionary/geoshape-city/geoshape-city-geolod.csv
 columns:
   - name: geoshape_city_id
-    title: Geoshape 市区町村 ID
-    description: CODH が付けた ID（24322A1968、24B0050015 など）
+    title:
+      ja: Geoshape 市区町村 ID
+      en: Geoshape municipality ID
+    description:
+      ja: CODH が付けた ID（24322A1968、24B0050015 など）
+      en: ID assigned by CODH (24322A1968, 24B0050015, etc.)
   - name: city_code
-    title: 市区町村コード（5 桁）
-    description: 標準地域コード。1968 年より前に消えた市町村は NULL
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
+    description:
+      ja: 標準地域コード。1968 年より前に消えた市町村は NULL
+      en: Standard area code. NULL for municipalities that disappeared before 1968
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: city_code に検査数字を付けた 6 桁
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: city_code に検査数字を付けた 6 桁
+      en: '6 digits: city_code with a check digit appended'
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2 桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2 桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
     entity: prefecture
   - name: county_or_city
-    title: 郡・政令指定都市
-    description: 町村は郡名、政令指定都市の区は市名です。ほかの市は NULL
+    title:
+      ja: 郡・政令指定都市
+      en: County or designated city
+    description:
+      ja: 町村は郡名、政令指定都市の区は市名です。ほかの市は NULL
+      en: District name for towns and villages; city name for wards of designated cities. NULL for other cities
   - name: name
-    title: 市区町村名
-    description: 接尾辞を除いた名前（員弁）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 接尾辞を除いた名前（員弁）
+      en: Name without the suffix ("員弁" (Inabe))
   - name: suffix
-    title: 接尾辞
-    description: 市・区・町・村など
+    title:
+      ja: 接尾辞
+      en: Suffix
+    description:
+      ja: 市・区・町・村など
+      en: City, ward, town, village, etc.
     dimension: categorical
   - name: full_name
-    title: 市区町村名（接尾辞つき）
-    description: 接尾辞を付けた名前（員弁町）
+    title:
+      ja: 市区町村名（接尾辞つき）
+      en: Municipality name (with suffix)
+    description:
+      ja: 接尾辞を付けた名前（員弁町）
+      en: Name with the suffix ("員弁町" (Inabe Town))
   - name: address
-    title: 住所
-    description: 都道府県から書いた名前（三重県員弁郡員弁町）
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: 都道府県から書いた名前（三重県員弁郡員弁町）
+      en: Name written from the prefecture ("三重県員弁郡員弁町" (Inabe Town, Inabe District, Mie Prefecture))
   - name: name_variants
-    title: 表記ゆれ
-    description: name の別の書き方のリスト（name 自身も含みます）
+    title:
+      ja: 表記ゆれ
+      en: Spelling variants
+    description:
+      ja: name の別の書き方のリスト（name 自身も含みます）
+      en: List of alternative spellings of name (includes name itself)
   - name: valid_from
-    title: 有効期間の開始
+    title:
+      ja: 有効期間の開始
+      en: Start of validity period
   - name: valid_from_precision
-    title: 有効期間の開始の精度
-    description: day・month・year。month と year は 1 日にしています
+    title:
+      ja: 有効期間の開始の精度
+      en: Precision of validity period start
+    description:
+      ja: day・month・year。month と year は 1 日にしています
+      en: day, month, year. month and year are set to the 1st
     dimension: categorical
   - name: valid_to
-    title: 有効期間の終了
-    description: この日に消えました。現存するものは NULL
+    title:
+      ja: 有効期間の終了
+      en: End of validity period
+    description:
+      ja: この日に消えました。現存するものは NULL
+      en: Disappeared on this date. NULL for those that still exist
   - name: valid_to_precision
-    title: 有効期間の終了の精度
-    description: day・month・year。現存するものは NULL
+    title:
+      ja: 有効期間の終了の精度
+      en: Precision of validity period end
+    description:
+      ja: day・month・year。現存するものは NULL
+      en: day, month, year. NULL for those still existing
     dimension: categorical
   - name: is_current
-    title: 現存
+    title:
+      ja: 現存
+      en: Still existing
   - name: current_city_code
-    title: 現在の市区町村コード（5 桁）
-    description: 代表点が入る現在の市区町村。政令指定都市は区のコードです
+    title:
+      ja: 現在の市区町村コード（5 桁）
+      en: Current municipality code (5 digits)
+    description:
+      ja: 代表点が入る現在の市区町村。政令指定都市は区のコードです
+      en: Current municipality containing the representative point. For designated cities, the ward code
     entity: city
   - name: current_local_government_code
-    title: 現在の全国地方公共団体コード
-    description: current_city_code に検査数字を付けた 6 桁
+    title:
+      ja: 現在の全国地方公共団体コード
+      en: Current local government code
+    description:
+      ja: current_city_code に検査数字を付けた 6 桁
+      en: '6 digits: current_city_code with a check digit appended'
     entity: city
   - name: point_source
-    title: 代表点の出典
-    description: P34（市区町村役場）・P05・P30・P18・P17・P28・centroid・other
+    title:
+      ja: 代表点の出典
+      en: Source of the representative point
+    description:
+      ja: P34（市区町村役場）・P05・P30・P18・P17・P28・centroid・other
+      en: P34 (municipal office), P05, P30, P18, P17, P28, centroid, other
     dimension: categorical
   - name: point_name
-    title: 代表点の施設名
-    description: 重心のときは NULL
+    title:
+      ja: 代表点の施設名
+      en: Facility name of the representative point
+    description:
+      ja: 重心のときは NULL
+      en: NULL in the case of the centroid
   - name: point_address
-    title: 代表点の所在地
+    title:
+      ja: 代表点の所在地
+      en: Location of the representative point
   - name: longitude
-    title: 代表点の経度
+    title:
+      ja: 代表点の経度
+      en: Longitude of the representative point
   - name: latitude
-    title: 代表点の緯度
+    title:
+      ja: 代表点の緯度
+      en: Latitude of the representative point
   - name: geometry
-    title: 代表点
-    description: ポイント（経緯度）
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: ポイント（経緯度）
+      en: Point (longitude and latitude)
   - name: geolod_id
     title: GeoLOD ID
-    description: GeoLOD の地名の ID
+    description:
+      ja: GeoLOD の地名の ID
+      en: GeoLOD place name ID
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files

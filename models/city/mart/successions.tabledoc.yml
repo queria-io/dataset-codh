@@ -20,16 +20,32 @@ description:
 primary_key: [geoshape_city_id, successor_geoshape_city_id]
 columns:
   - name: geoshape_city_id
-    title: 消えた市区町村の Geoshape 市区町村 ID
+    title:
+      ja: 消えた市区町村の Geoshape 市区町村 ID
+      en: Geoshape municipality ID of the abolished municipality
   - name: successor_geoshape_city_id
-    title: 後の市区町村の Geoshape 市区町村 ID
+    title:
+      ja: 後の市区町村の Geoshape 市区町村 ID
+      en: Geoshape municipality ID of the successor municipality
   - name: change_date
-    title: 消えた日
-    description: 消えた市区町村の valid_to
+    title:
+      ja: 消えた日
+      en: Date abolished
+    description:
+      ja: 消えた市区町村の valid_to
+      en: valid_to of disappeared municipalities
   - name: successor_is_new
-    title: 後の市区町村がその日に生まれたか
-    description: true は合併・改称・分割で新しくできた市区町村、false は編入した先。後の市区町村の valid_from が無いときは NULL
+    title:
+      ja: 後の市区町村がその日に生まれたか
+      en: Whether the successor municipality was established on that day
+    description:
+      ja: true は合併・改称・分割で新しくできた市区町村、false は編入した先。後の市区町村の valid_from が無いときは NULL
+      en: true is a municipality newly created by merger, renaming, or division; false is the municipality that absorbed others. NULL when the later municipality has no valid_from
   - name: method
-    title: 組にした方法
-    description: point（代表点が後の境界に入る）・split（後の代表点が前の境界に入る）・current_city（境界が無く、現在の市区町村が同じ）
+    title:
+      ja: 組にした方法
+      en: Pairing method
+    description:
+      ja: point（代表点が後の境界に入る）・split（後の代表点が前の境界に入る）・current_city（境界が無く、現在の市区町村が同じ）
+      en: point (representative point falls within the later boundary), split (later representative point falls within the earlier boundary), current_city (no boundary, and the current municipality is the same)
     dimension: categorical
