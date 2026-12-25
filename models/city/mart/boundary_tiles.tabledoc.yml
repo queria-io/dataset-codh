@@ -25,23 +25,47 @@ topics:
   - PMTiles
 columns:
   - name: name
-    title: ファイル名
-    description: 作ったときのファイル名（city-boundaries-<作成日>.pmtiles）
+    title:
+      ja: ファイル名
+      en: File name
+    description:
+      ja: 作ったときのファイル名（city-boundaries-<作成日>.pmtiles）
+      en: File name at the time of creation (city-boundaries-<"作成日" (creation date)>.pmtiles)
   - name: reference_dates
-    title: 基準日
-    description: タイルに入れた境界の基準日。boundaries の reference_date に当たります
+    title:
+      ja: 基準日
+      en: Reference date
+    description:
+      ja: タイルに入れた境界の基準日。boundaries の reference_date に当たります
+      en: Reference date of the boundaries put in the tiles. Corresponds to reference_date in boundaries
   - name: min_zoom
-    title: 最小ズーム
+    title:
+      ja: 最小ズーム
+      en: Minimum zoom
   - name: max_zoom
-    title: 最大ズーム
+    title:
+      ja: 最大ズーム
+      en: Maximum zoom
   - name: sha256
-    title: ファイル
-    description: PMTiles の SHA-256。ファイルはアセットとして保存している
+    title:
+      ja: ファイル
+      en: File
+    description:
+      ja: PMTiles の SHA-256。ファイルはアセットとして保存している
+      en: SHA-256 of the PMTiles. The file is stored as an asset
     asset: true
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: created_at
-    title: 作成日時
-    description: ファイルを作った日時（UTC）
+    title:
+      ja: 作成日時
+      en: Creation date and time
+    description:
+      ja: ファイルを作った日時（UTC）
+      en: Date and time the file was created (UTC)

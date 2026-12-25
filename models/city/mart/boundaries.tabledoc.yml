@@ -21,31 +21,65 @@ sources:
     url: https://geoshape.ex.nii.ac.jp/city/time/
 columns:
   - name: reference_date
-    title: 基準日
-    description: hensen の時点は年しか把握できないため、12 月 31 日を入れています
+    title:
+      ja: 基準日
+      en: Reference date
+    description:
+      ja: hensen の時点は年しか把握できないため、12 月 31 日を入れています
+      en: Since only the year is known for hensen dates, December 31 is entered
   - name: geoshape_city_id
-    title: Geoshape 市区町村 ID
+    title:
+      ja: Geoshape 市区町村 ID
+      en: Geoshape municipality ID
   - name: source
-    title: 境界の出典
-    description: n03（国土数値情報 行政区域データ）、hensen（行政界変遷データベース）
+    title:
+      ja: 境界の出典
+      en: Source of boundary
+    description:
+      ja: n03（国土数値情報 行政区域データ）、hensen（行政界変遷データベース）
+      en: n03 (National Land Numerical Information administrative area data), hensen (administrative boundary change database)
     dimension: categorical
   - name: prefecture
-    title: 都道府県
-    description: その時点の原典の値
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: その時点の原典の値
+      en: Value in the original source at that time
     entity: prefecture
   - name: subprefecture
-    title: 支庁・振興局
-    description: 北海道の支庁・振興局など。その時点の原典の値
+    title:
+      ja: 支庁・振興局
+      en: Branch or subprefectural bureau
+    description:
+      ja: 北海道の支庁・振興局など。その時点の原典の値
+      en: Hokkaido subprefectural bureaus, branch offices, etc. Value from the source at that point in time
   - name: county_or_city
-    title: 郡・政令指定都市
-    description: その時点の原典の値。hensen では複数の郡のことがあります
+    title:
+      ja: 郡・政令指定都市
+      en: County or designated city
+    description:
+      ja: その時点の原典の値。hensen では複数の郡のことがあります
+      en: Value in the original source at that time. In hensen it may be multiple districts
   - name: name
-    title: 市区町村名
-    description: その時点の原典の値（接尾辞つき）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: その時点の原典の値（接尾辞つき）
+      en: Value in the original source at that time (with suffix)
   - name: city_code
-    title: 市区町村コード（5 桁）
-    description: その時点の原典の値。コードのない市町村は NULL
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
+    description:
+      ja: その時点の原典の値。コードのない市町村は NULL
+      en: Value in the original source at that time. NULL for municipalities without a code
     entity: city
   - name: geometry
-    title: 境界
-    description: マルチポリゴン（経緯度）
+    title:
+      ja: 境界
+      en: Boundary
+    description:
+      ja: マルチポリゴン（経緯度）
+      en: Multipolygon (longitude and latitude)
