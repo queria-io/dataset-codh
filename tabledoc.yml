@@ -56,6 +56,8 @@ spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
   - name: city
-    title: 歴史的行政区域
+    title:
+      ja: 歴史的行政区域
+      en: Historical administrative boundaries
 
 synonyms: [旧市町村, 合併前の市町村, 市町村合併の履歴, 歴史的行政区域, Geoshape 市区町村 ID]
