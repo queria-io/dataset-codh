@@ -14,15 +14,26 @@ description:
     Source: "Historical Administrative Divisions Dataset (beta)" (created by CODH) doi:10.20676/00000447. Processed by Queria.
 image: cover.png
 topics:
-  - 市区町村
-  - 行政区域
-  - 市町村合併
-  - 廃置分合
-  - 旧市町村
-  - 境界
-  - 歴史地名
-  - Geoshape
-  - CODH
+  ja:
+    - 市区町村
+    - 行政区域
+    - 市町村合併
+    - 廃置分合
+    - 旧市町村
+    - 境界
+    - 歴史地名
+    - Geoshape
+    - CODH
+  en:
+    - municipalities
+    - administrative boundaries
+    - municipal mergers
+    - municipal boundary changes
+    - former municipalities
+    - boundaries
+    - historical place names
+    - Geoshape
+    - CODH
 language: ja
 licenses:
   - CC-BY-4.0
