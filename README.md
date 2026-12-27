@@ -104,3 +104,7 @@ FROM codh.city.boundary_tiles;
 scripts/build-tiles.sh                 # 作る（tippecanoe・tile-join・pmtiles CLI が要ります）
 FDL_TOKEN=<トークン> scripts/build.sh   # 新しいバージョンにして push する
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
