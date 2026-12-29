@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: city
+title:
+  ja: 歴史的行政区域
+  en: Historical administrative boundaries

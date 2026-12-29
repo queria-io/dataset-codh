@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: city.successions
 title:
   ja: 市区町村の前後の組
   en: Municipality successions
