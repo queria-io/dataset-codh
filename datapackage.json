@@ -99,7 +99,7 @@
   "resources": [
     {
       "name": "metrics",
-      "path": "semantic/codh.ossie.yaml"
+      "path": "semantics/codh.ossie.yaml"
     }
   ]
 }
