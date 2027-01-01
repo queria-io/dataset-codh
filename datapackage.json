@@ -95,5 +95,11 @@
   "fdl:dbt": {
     "manifest": "target/manifest.json",
     "sql": true
-  }
+  },
+  "resources": [
+    {
+      "name": "metrics",
+      "path": "semantic/codh.ossie.yaml"
+    }
+  ]
 }

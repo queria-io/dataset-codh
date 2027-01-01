@@ -1,0 +1,17 @@
+version: 0.3.0.dev0
+name: codh
+datasets:
+- name: city__current_overlaps
+  source:
+    kind: table
+    identifier:
+    - city
+    - current_overlaps
+  fields:
+  - name: src_overlap_area_km2
+    expression:
+      sql: '"overlap_area_km2"'
+  metrics:
+  - name: overlap_area_km2
+    expression:
+      sql: sum(src_overlap_area_km2)
