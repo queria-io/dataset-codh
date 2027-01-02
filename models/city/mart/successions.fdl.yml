@@ -49,4 +49,3 @@ columns:
     description:
       ja: point（代表点が後の境界に入る）・split（後の代表点が前の境界に入る）・current_city（境界が無く、現在の市区町村が同じ）
       en: point (representative point falls within the later boundary), split (later representative point falls within the earlier boundary), current_city (no boundary, and the current municipality is the same)
-    dimension: categorical

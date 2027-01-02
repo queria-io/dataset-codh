@@ -49,7 +49,6 @@ columns:
     ja: n03（国土数値情報 行政区域データ）、hensen（行政界変遷データベース）
     en: n03 (National Land Numerical Information administrative area data), hensen
       (administrative boundary change database)
-  dimension: categorical
 - name: prefecture
   title:
     ja: 都道府県

@@ -1,0 +1,73 @@
+version: 0.3.0.dev0
+name: codh
+datasets:
+- name: city__current_overlaps
+  source:
+    kind: table
+    identifier:
+    - city
+    - current_overlaps
+  fields:
+  - name: src_overlap_area_km2
+    expression:
+      sql: '"overlap_area_km2"'
+  - name: boundary_source
+    expression:
+      sql: '"boundary_source"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: overlap_area_km2
+    expression:
+      sql: sum(src_overlap_area_km2)
+- name: city__boundaries
+  source:
+    kind: table
+    identifier:
+    - city
+    - boundaries
+  fields:
+  - name: source
+    expression:
+      sql: '"source"'
+    dimension:
+      is_time: false
+- name: city__municipalities
+  source:
+    kind: table
+    identifier:
+    - city
+    - municipalities
+  fields:
+  - name: suffix
+    expression:
+      sql: '"suffix"'
+    dimension:
+      is_time: false
+  - name: valid_from_precision
+    expression:
+      sql: '"valid_from_precision"'
+    dimension:
+      is_time: false
+  - name: valid_to_precision
+    expression:
+      sql: '"valid_to_precision"'
+    dimension:
+      is_time: false
+  - name: point_source
+    expression:
+      sql: '"point_source"'
+    dimension:
+      is_time: false
+- name: city__successions
+  source:
+    kind: table
+    identifier:
+    - city
+    - successions
+  fields:
+  - name: method
+    expression:
+      sql: '"method"'
+    dimension:
+      is_time: false

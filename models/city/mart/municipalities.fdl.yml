@@ -87,7 +87,6 @@ columns:
   description:
     ja: 市・区・町・村など
     en: City, ward, town, village, etc.
-  dimension: categorical
 - name: full_name
   title:
     ja: 市区町村名（接尾辞つき）
@@ -121,7 +120,6 @@ columns:
   description:
     ja: day・month・year。month と year は 1 日にしています
     en: day, month, year. month and year are set to the 1st
-  dimension: categorical
 - name: valid_to
   title:
     ja: 有効期間の終了
@@ -136,7 +134,6 @@ columns:
   description:
     ja: day・month・year。現存するものは NULL
     en: day, month, year. NULL for those still existing
-  dimension: categorical
 - name: is_current
   title:
     ja: 現存
@@ -165,7 +162,6 @@ columns:
   description:
     ja: P34（市区町村役場）・P05・P30・P18・P17・P28・centroid・other
     en: P34 (municipal office), P05, P30, P18, P17, P28, centroid, other
-  dimension: categorical
 - name: point_name
   title:
     ja: 代表点の施設名
