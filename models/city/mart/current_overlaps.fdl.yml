@@ -42,7 +42,6 @@ columns:
   description:
     ja: n03 か hensen
     en: n03 or hensen
-  dimension: categorical
 - name: current_city_code
   title:
     ja: 現在の市区町村コード（5 桁）
